@@ -1,0 +1,176 @@
+:root {
+  /* Paleta Trinity */
+  --bg-dark: #050505;
+  --bg-panel: #111111;
+  --bg-panel-border: #222222;
+  
+  /* Cores de Status */
+  --color-nominal: #00ff41; /* Verde Terminal */
+  --color-alert: #ffb000;   /* Amarelo Warning */
+  --color-critical: #ff003c; /* Vermelho Ultimatum */
+  --color-text-main: #e0e0e0;
+  --color-text-muted: #666666;
+
+  /* Tipografia */
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  height: 100vh;
+  overflow: hidden; /* O Mainframe não rola a tela inteira, apenas os painéis internos */
+}
+
+/* --- Classes Utilitárias Táticas --- */
+
+/* Scrollbar Customizada (Padrão Trinity) */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--bg-panel-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* Containers Principais */
+.page-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bg-panel-border);
+  padding-bottom: 15px;
+}
+
+.page-header h2 {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.content-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px; /* Espaço para scrollbar */
+}
+
+/* Painéis */
+.t-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--bg-panel-border);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Tabelas Táticas */
+.t-table-container {
+  width: 100%;
+  overflow-x: auto; /* Responsividade horizontal */
+  background: var(--bg-panel);
+  border: 1px solid var(--bg-panel-border);
+}
+
+.t-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  min-width: 600px; /* Garante scroll no mobile */
+}
+
+.t-table thead th {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--bg-panel-border);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.t-table tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  color: var(--color-text-main);
+}
+
+.t-table tbody tr:hover td {
+  background: rgba(0, 255, 65, 0.02);
+}
+
+/* Status em tabelas */
+.status-badge {
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.status-badge.nominal { background: rgba(0, 255, 65, 0.1); color: var(--color-nominal); border: 1px solid var(--color-nominal); }
+.status-badge.warning { background: rgba(255, 176, 0, 0.1); color: var(--color-alert); border: 1px solid var(--color-alert); }
+.status-badge.critical { background: rgba(255, 0, 60, 0.1); color: var(--color-critical); border: 1px solid var(--color-critical); }
+
+/* Formulários e Inputs */
+.t-form-inline {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* Responsivo */
+  margin-bottom: 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--bg-panel-border);
+  padding: 15px;
+}
+
+.t-input {
+  background: var(--bg-dark);
+  border: 1px solid var(--bg-panel-border);
+  color: var(--color-nominal);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  outline: none;
+  flex: 1;
+  min-width: 150px;
+}
+
+.t-input:focus {
+  border-color: var(--color-nominal);
+}
+
+/* Botões */
+.t-btn {
+  font-family: var(--font-mono);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 15px;
+  border: none;
+  transition: opacity 0.2s;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.t-btn:hover { opacity: 0.8; }
+
+.t-btn-primary { background: var(--color-nominal); color: var(--bg-dark); }
+.t-btn-danger { background: var(--color-critical); color: var(--bg-dark); }
+.t-btn-outline { background: transparent; color: var(--color-text-main); border: 1px solid var(--bg-panel-border); }
+.t-btn-outline:hover { border-color: var(--color-text-main); background: rgba(255,255,255,0.05); }
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+  .page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .t-form-inline { flex-direction: column; }
+  .t-btn { width: 100%; }
+}
